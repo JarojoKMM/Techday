@@ -11,7 +11,7 @@
 
 // ── Configuration ────────────────────────────────────────────────────────────
 def CUSTOM_FIELD_NAME  = "Root Cause"            // Name of the custom field to control
-def TARGET_ISSUE_TYPES = ["Bug", "Incident"]     // Issue types that trigger the behaviour
+def TARGET_ISSUE_TYPES = ["Bounty", "Bug", "Incident"]     // Issue types that trigger the behaviour
 // ─────────────────────────────────────────────────────────────────────────────
 
 import com.onresolve.jira.groovy.user.FieldBehaviours

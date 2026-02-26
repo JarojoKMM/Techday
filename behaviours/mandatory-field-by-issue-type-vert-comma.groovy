@@ -12,6 +12,7 @@
 // ── Configuration ────────────────────────────────────────────────────────────
 def CUSTOM_FIELD_NAME  = "Root Cause"            // Name of the custom field to control
 def TARGET_ISSUE_TYPES = [                       // Issue types that trigger the behaviour
+    "Bounty",
     "Bug",
     "Incident",
 ]
