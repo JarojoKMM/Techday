@@ -1,16 +1,17 @@
 /**
- * Behaviour: Make a custom field mandatory when the issue type is "Bug".
+ * Behaviour: Make a custom field mandatory when the issue type matches any
+ * entry in a configurable list (e.g. "Bug", "Incident").
  *
  * How to use:
  *  1. In ScriptRunner → Behaviours, create a new Behaviour and attach it to
  *     the relevant project(s) and screen(s).
- *  2. Add a "Initialiser" script and paste this code.
- *  3. Adjust CUSTOM_FIELD_NAME and TARGET_ISSUE_TYPE to match your instance.
+ *  2. Add an "Initialiser" script and paste this code.
+ *  3. Adjust CUSTOM_FIELD_NAME and TARGET_ISSUE_TYPES to match your instance.
  */
 
 // ── Configuration ────────────────────────────────────────────────────────────
-def CUSTOM_FIELD_NAME = "Root Cause"   // Name of the custom field to control
-def TARGET_ISSUE_TYPE = "Bug"          // Issue type that triggers the behaviour
+def CUSTOM_FIELD_NAME  = "Root Cause"            // Name of the custom field to control
+def TARGET_ISSUE_TYPES = ["Bug", "Incident"]     // Issue types that trigger the behaviour
 // ─────────────────────────────────────────────────────────────────────────────
 
 import com.onresolve.jira.groovy.user.FieldBehaviours
@@ -21,9 +22,9 @@ FormField issueTypeField = getFieldByName("Issue Type")
 FormField customField    = getFieldByName(CUSTOM_FIELD_NAME)
 
 // Read the currently selected issue type
-def selectedIssueType = issueTypeField.getValue()
+def selectedIssueType = issueTypeField.getValue()?.toString()
 
-if (selectedIssueType?.toString() == TARGET_ISSUE_TYPE) {
+if (selectedIssueType in TARGET_ISSUE_TYPES) {
     // Make the field mandatory and visible
     customField.setRequired(true)
     customField.setHidden(false)
