@@ -13,39 +13,42 @@ def RESOLVED_STATUS_NAME       = "Done"              // Status name that means "
 def RESOLUTION_DATE_FIELD_NAME = "Resolution Date"   // Custom date field to stamp
 // ─────────────────────────────────────────────────────────────────────────────
 
-import com.atlassian.jira.component.ComponentAccessor
+import com.atlassian.jira.issue.util.DefaultIssueChangeHolder
 import com.atlassian.jira.event.issue.IssueEvent
 import com.atlassian.jira.issue.ModifiedValue
-import com.atlassian.jira.issue.util.DefaultIssueChangeHolder
+import com.atlassian.jira.component.ComponentAccessor
 
 IssueEvent issueEvent = event as IssueEvent
-def issue = issueEvent.issue
+def issue  = issueEvent.issue
 
 // Only act when the issue has reached the target status
-if (issue.status?.name != RESOLVED_STATUS_NAME) {
+if (issue.status?.name != RESOLVED_STATUS_NAME  )
+{
     return
 }
 
 def customFieldManager = ComponentAccessor.customFieldManager
 def resolutionDateField = customFieldManager.getCustomFieldObjectsByName(RESOLUTION_DATE_FIELD_NAME)?.first()
 
-if (!resolutionDateField) {
-    log.warn("Custom field '${RESOLUTION_DATE_FIELD_NAME}' not found – skipping.")
+if (!resolutionDateField)
+{
+    log.warn("Custom field '${RESOLUTION_DATE_FIELD_NAME}' not found - skipping.")
     return
-}
+ }
 
 // Only stamp the date if it hasn't been set yet
-def currentValue = resolutionDateField.getValue(issue)
-if (currentValue) {
+def currentValue = resolutionDateField.getValue  (issue)
+if (currentValue)
+ {
     return
 }
 
-def changeHolder = new DefaultIssueChangeHolder()
+def changeHolder = new DefaultIssueChangeHolder ()
 resolutionDateField.updateValue(
-    null,
+        null,
     issue,
-    new ModifiedValue(currentValue, new Date()),
+      new ModifiedValue(currentValue, new Date()),
     changeHolder
 )
 
-log.info("Resolution Date set for issue ${issue.key}")
+log.info(  "Resolution Date set for issue ${issue.key}" )
