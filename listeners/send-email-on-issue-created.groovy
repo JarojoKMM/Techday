@@ -10,6 +10,7 @@
 
 // ── Configuration ────────────────────────────────────────────────────────────
 def RECIPIENT_EMAIL = "team@example.com"   // Address that receives the notification
+// cambio cualquiera
 // ─────────────────────────────────────────────────────────────────────────────
 
 import com.atlassian.jira.component.ComponentAccessor
